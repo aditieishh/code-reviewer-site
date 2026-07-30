@@ -115,7 +115,7 @@ npm install
 Create a `.env` file.
 
 ```env
-VITE_API_URL=http://localhost:3001
+VITE_API_URL=https://code-reviewer-site.onrender.com
 ```
 
 Start the frontend.

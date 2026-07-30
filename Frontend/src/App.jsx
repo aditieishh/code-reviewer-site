@@ -12,6 +12,7 @@ import './App.css'
 console.log(Editor)
 
 function App() {
+  console.log("API URL:", import.meta.env.VITE_API_URL);
   const [ count, setCount ] = useState(0)
   const [ code, setCode ] = useState(` function sum() {
   return 1 + 1

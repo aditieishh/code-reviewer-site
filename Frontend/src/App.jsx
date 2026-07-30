@@ -18,15 +18,23 @@ function App() {
 }`)
 
   const [ review, setReview ] = useState(``)
+const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     prism.highlightAll()
   }, [])
 
   async function reviewCode() {
-    const response = await axios.post('http://localhost:3001/ai/get-review', { code })
-    setReview(response.data)
-  }
+  
+    setLoading(true);
+
+    const response = await axios.post(
+      `${import.meta.env.VITE_API_URL}/ai/get-review`,
+      { code }
+    );
+    setLoading(false);
+    setReview(response.data);
+  } 
 
   return (
     <>
@@ -53,6 +61,7 @@ function App() {
             className="review">Review</div>
         </div>
         <div className="right">
+           {loading ? "Reviewing..." : review}
           <Markdown
 
             rehypePlugins={[ rehypeHighlight ]}

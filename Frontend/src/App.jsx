@@ -69,12 +69,16 @@ const [loading, setLoading] = useState(false);
             className="review">Review</div>
         </div>
         <div className="right">
-           {loading ? "Reviewing..." : review}
-          <Markdown
-
-            rehypePlugins={[ rehypeHighlight ]}
-
-          >{review}</Markdown>
+            {loading ? (
+              <div className="loader">
+                <div className="spinner"></div>
+                <h2>🤖 Reviewing your code...</h2>
+              </div>
+              ) : (
+          <Markdown rehypePlugins={[rehypeHighlight]}>
+              {review}
+          </Markdown>
+           )}
         </div>
       </main>
     </>

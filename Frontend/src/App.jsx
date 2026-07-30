@@ -26,17 +26,24 @@ const [loading, setLoading] = useState(false);
   }, [])
 
   async function reviewCode() {
-  
+  try {
     setLoading(true);
 
     const response = await axios.post(
       `${import.meta.env.VITE_API_URL}/ai/get-review`,
-      { code }
+      {
+        code: code,
+      }
     );
-    setLoading(false);
-    setReview(response.data);
-  } 
 
+    setReview(response.data);
+  } catch (err) {
+    console.error(err);
+    setReview("Failed to review code. Please try again.");
+  } finally {
+    setLoading(false);
+  }
+}
   return (
     <>
       <main>
